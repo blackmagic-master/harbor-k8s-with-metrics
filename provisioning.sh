@@ -1,6 +1,7 @@
 #!/bin/bash
 sudo apt-get update
 sudo apt-get install -y ca-certificates curl git
+sudo snap install --classic certbot
 curl -fsSL https://get.docker.com -o /tmp/get-docker.sh
 sudo sh /tmp/get-docker.sh
 sudo usermod -aG docker ubuntu
@@ -51,19 +52,17 @@ helm repo add harbor https://helm.goharbor.io
 helm repo update
 kubectl create namespace harbor
 helm install harbor harbor/harbor --namespace harbor
-TOKEN=$(curl -sX PUT "http://169.254.169" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
-PUBLIC_IP=$(curl -sH "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169)
-sudo certbot certonly \
-  --preferred-profile shortlived \
-  --standalone \
-  --ip-address $PUBLIC_IP
+PUBLIC_IP=$(curl -s https://api.ipify.org)
+openssl req -x509 -nodes -newkey rsa:4096 -days 825 \
+  -keyout tls.key -out tls.crt \
+  -subj "/CN=$PUBLIC_IP" -addext "subjectAltName=IP:$PUBLIC_IP"
 sudo kubectl create secret tls harbor-cert \
-  --cert="/etc/letsencrypt/live/$PUBLIC_IP/fullchain.pem" \
-  --key="/etc/letsencrypt/live/$PUBLIC_IP/privkey.pem" \
+  --cert="tls.crt" \
+  --key="tls.key" \
   -n harbor \
   --dry-run=client -o yaml | kubectl apply -f -
 git clone -b development https://github.com/blackmagic-master/harbor-k8s-with-metrics.git
 sudo cp harbor-k8s-with-metrics/values.yaml .
-sed -i "s/harbor\.mydomain\.com/$PUBLIC_IP/g" values.yaml
+sed -i "s/PUBLIC_IP/$PUBLIC_IP/g" values.yaml
 helm install harbor harbor/harbor --namespace harbor -f values.yaml
 helm status harbor -n harbor
