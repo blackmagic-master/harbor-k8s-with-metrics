@@ -169,3 +169,15 @@ echo "Harbor HTTP NodePort: $HTTP_Port"
 echo "Harbor HTTPS NodePort: $HTTPS_Port"
 sudo -u root nohup socat TCP-LISTEN:80,fork,reuseaddr TCP:$(sudo -u ubuntu minikube ip):"$HTTP_Port" &
 sudo -u root nohup socat TCP-LISTEN:443,fork,reuseaddr TCP:$(sudo -u ubuntu minikube ip):"$HTTPS_Port" &
+
+sudo useradd --no-create-home --shell /bin/false node_exporter
+cd /tmp
+wget https://github.com/prometheus/node_exporter/releases/download/v0.18.1/node_exporter-0.18.1.linux-amd64.tar.gz
+tar xvf node_exporter-0.18.1.linux-amd64.tar.gz
+sudo mv node_exporter-0.18.1.linux-amd64 /opt/node_exporter
+sudo chown -R node_exporter:node_exporter /opt/node_exporter
+cp /opt/harbor/harbor-k8s-with-metrics/node_exporter.service /etc/systemd/system/node_exporter.service
+sudo chown root:root /etc/systemd/system/node_exporter.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now node_exporter
+sudo systemctl start node_exporter

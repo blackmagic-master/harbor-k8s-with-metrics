@@ -9,3 +9,4 @@ ssh_allowed_cidrs     = ["0.0.0.0/0"]
 kubectl_allowed_cidrs = ["0.0.0.0/0"]
 
 instance_type   =   "c7i-flex.large"
+monitoring_instance_type = "t3.micro"

@@ -122,7 +122,7 @@ resource "aws_instance" "minikube_vm" {
   subnet_id       = aws_subnet.public.id
   security_groups = [aws_security_group.minikube.id]
   key_name        = aws_key_pair.minikube_key.key_name
-  user_data       = file("provisioning.sh")
+  user_data       = file("pr_harbor.sh")
   root_block_device {
     volume_size = 20
   }

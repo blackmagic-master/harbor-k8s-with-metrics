@@ -51,3 +51,9 @@ variable "instance_type" {
   type        = string
   default     = "c7i-flex.large"
 }
+
+variable "monitoring_instance_type" {
+  description = "EC2 instance type for monitoring server"
+  type        = string
+  default     = "t3.micro"
+}
