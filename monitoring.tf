@@ -26,7 +26,7 @@ resource "aws_vpc_security_group_ingress_rule" "monitoring" {
   referenced_security_group_id = aws_security_group.monitoring.id
 }
 
-resource "aws_vpc_security_group_egress_rule" "all_out" {
+resource "aws_vpc_security_group_egress_rule" "all_out_monitoring" {
   security_group_id = aws_security_group.monitoring.id
   description       = "Allow all outbound traffic"
   cidr_ipv4         = "0.0.0.0/0"
@@ -61,5 +61,17 @@ resource "aws_instance" "monitoring_vm" {
   }
   tags = {
     Name = "monitoring_vm"
+  }
+
+  provisioner "remote-exec" {
+    inline = [
+      "sudo bash -c 'cat > /opt/server_ip.txt <<EOF\n${aws_instance.minikube_vm.private_ip}\nEOF'"
+    ]
+    connection {
+      type        = "ssh"
+      user        = "ubuntu"
+      host        = self.public_ip
+      private_key = tls_private_key.monitoring_key.private_key_pem
+    }
   }
 }

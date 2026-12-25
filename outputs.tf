@@ -25,7 +25,7 @@ output "ec2_instance_id" {
   value       = aws_instance.minikube_vm.id
 }
 
-output "mailu_public_ip" {
+output "harbor_public_ip" {
   description = "Public IPv4 address for HTTP/HTTPS access"
   value       = aws_instance.minikube_vm.public_ip
 }
@@ -33,4 +33,14 @@ output "mailu_public_ip" {
 output "key_pair_name" {
   description = "Use this to reference the key pair"
   value       = aws_key_pair.minikube_key.key_name
+}
+
+output "monitoring_instance_id" {
+  description = "Use this to reference the monitoring EC2 instance"
+  value       = aws_instance.monitoring_vm.id
+}
+
+output "monitoring_public_ip" {
+  description = "Public IPv4 address for Prometheus access"
+  value       = aws_instance.monitoring_vm.public_ip
 }
