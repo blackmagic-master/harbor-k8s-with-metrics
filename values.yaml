@@ -1,0 +1,27 @@
+# Replace every 203.0.113.10 with your real public IP
+expose:
+  type: loadBalancer
+  tls:
+    enabled: true
+    certSource: secret
+    secret:
+      # Must contain tls.crt and tls.key, with the IP in the certificate SAN
+      secretName: "harbor-cert"
+  loadBalancer:
+    name: harbor
+    # Reserved static public IP. Leave "" if your provider assigns it
+    IP: "PUBLIC_IP"
+    ports:
+      httpPort: 80
+      httpsPort: 443
+    annotations: {}
+    sourceRanges: []
+
+# No trailing slash. Must match the address clients use
+externalURL: https://PUBLIC_IP
+
+# Lets users download the CA certificate from the portal (needs ca.crt in the secret)
+caSecretName: "harbor-cert"
+
+# Change this before installing
+harborAdminPassword: "ChangeMe-Str0ng-Password"
