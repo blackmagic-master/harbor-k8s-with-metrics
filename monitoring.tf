@@ -83,7 +83,8 @@ resource "aws_instance" "monitoring_vm" {
 
   provisioner "remote-exec" {
     inline = [
-      "sudo bash -c 'cat > /opt/server_ip <<EOF\n${aws_instance.minikube_vm.private_ip}\nEOF'"
+      "sudo bash -c 'cat > /opt/server_ip <<EOF\n${aws_instance.minikube_vm.private_ip}\nEOF'",
+      "sudo bash -c 'cat > /opt/grafana_data <<EOF\nUSER=${var.GRAFANA_USER}\nPASSWORD=${var.GRAFANA_PASSWORD}\nEOF'"
     ]
     connection {
       type        = "ssh"

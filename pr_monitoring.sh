@@ -30,6 +30,8 @@ git clone -b development \
 sudo cp /tmp/harbor-k8s-with-metrics/prometheus.yml /opt/prometheus.yml
 sudo chown ubuntu:ubuntu /opt/prometheus.yml
 PRIVATE_IP=$(sudo -u ubuntu cat /opt/server_ip)
+GRAFANA_USER=$(sudo -u ubuntu cat /opt/grafana_data | grep "USER" | awk -F "=" '{print $2}')
+GRAFANA_PASSWORD=$(sudo -u ubuntu cat /opt/grafana_data | grep "PASSWORD" | awk -F "=" '{print $2}')
 sudo sed -i "s/REPLACE:9090/$PRIVATE_IP:9100/g" /opt/prometheus.yml
 sudo cp /tmp/harbor-k8s-with-metrics/docker-compose.yaml /opt/docker-compose.yaml
 sudo chown ubuntu:ubuntu /opt/docker-compose.yaml
