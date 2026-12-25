@@ -20,10 +20,28 @@ resource "aws_vpc_security_group_ingress_rule" "monitoring_ssh" {
 resource "aws_vpc_security_group_ingress_rule" "monitoring" {
   security_group_id            = aws_security_group.minikube.id
   description                  = "Allow Prometheus access"
-  from_port                    = 9090
-  to_port                      = 9090
+  from_port                    = 9100
+  to_port                      = 9100
   ip_protocol                  = "tcp"
   referenced_security_group_id = aws_security_group.monitoring.id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "monitoring_prometheus" {
+  security_group_id = aws_security_group.monitoring.id
+  description       = "Allow Prometheus access"
+  from_port         = 9090
+  to_port           = 9090
+  ip_protocol       = "tcp"
+  cidr_ipv4         = "0.0.0.0/0"
+}
+
+resource "aws_vpc_security_group_ingress_rule" "monitoring_grafana" {
+  security_group_id = aws_security_group.monitoring.id
+  description       = "Allow Grafana access"
+  from_port         = 3000
+  to_port           = 3000
+  ip_protocol       = "tcp"
+  cidr_ipv4         = "0.0.0.0/0"
 }
 
 resource "aws_vpc_security_group_egress_rule" "all_out_monitoring" {
@@ -65,7 +83,7 @@ resource "aws_instance" "monitoring_vm" {
 
   provisioner "remote-exec" {
     inline = [
-      "sudo bash -c 'cat > /opt/server_ip.txt <<EOF\n${aws_instance.minikube_vm.private_ip}\nEOF'"
+      "sudo bash -c 'cat > /opt/server_ip <<EOF\n${aws_instance.minikube_vm.private_ip}\nEOF'"
     ]
     connection {
       type        = "ssh"

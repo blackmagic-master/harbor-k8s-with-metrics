@@ -1,0 +1,18 @@
+services:
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - /opt/prometheus.yml:/etc/prometheus/prometheus.yml
+    restart: unless-stopped
+  
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=REPLACE_USER
+      - GF_SECURITY_ADMIN_PASSWORD=REPLACE_PASSWORD
+    restart: unless-stopped
+    volumes: [/opt/grafana/provisioning:/etc/grafana/provisioning:ro]

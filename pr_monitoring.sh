@@ -29,9 +29,10 @@ git clone -b development \
         https://github.com/blackmagic-master/harbor-k8s-with-metrics.git
 sudo cp /tmp/harbor-k8s-with-metrics/prometheus.yml /opt/prometheus.yml
 sudo chown ubuntu:ubuntu /opt/prometheus.yml
-PRIVATE_IP=$(sudo -u ubuntu cat /opt/prometheus.yml)
-sudo -u ubuntu sed -i "s/REPLACE/$PRIVATE_IP/g" /opt/prometheus.yml
-docker run \
-    -p 9090:9090 \
-    -v /opt/prometheus.yml:/etc/prometheus/prometheus.yml \
-    prom/prometheus
+PRIVATE_IP=$(sudo -u ubuntu cat /opt/server_ip)
+sudo sed -i "s/REPLACE:9090/$PRIVATE_IP:9100/g" /opt/prometheus.yml
+sudo cp /tmp/harbor-k8s-with-metrics/docker-compose.yaml /opt/docker-compose.yaml
+sudo chown ubuntu:ubuntu /opt/docker-compose.yaml
+sudo sed -i "s/REPLACE_USER/$GRAFANA_USER/g" /opt/docker-compose.yaml
+sudo sed -i "s/REPLACE_PASSWORD/$GRAFANA_PASSWORD/g" /opt/docker-compose.yaml
+docker compose -f /opt/docker-compose.yaml up -d

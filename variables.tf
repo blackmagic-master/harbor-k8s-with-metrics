@@ -57,3 +57,15 @@ variable "monitoring_instance_type" {
   type        = string
   default     = "t3.micro"
 }
+
+variable "GRAFANA_USER" {
+  description = "Grafana admin username"
+  type        = string
+  default     = "admin"
+}
+
+variable "GRAFANA_PASSWORD" {
+  description = "Grafana admin password"
+  type        = string
+  default     = "AdmIn0123!"
+}
