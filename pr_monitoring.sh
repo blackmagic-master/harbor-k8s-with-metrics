@@ -29,6 +29,8 @@ git clone -b development \
         https://github.com/blackmagic-master/harbor-k8s-with-metrics.git
 sudo cp /tmp/harbor-k8s-with-metrics/prometheus.yml /opt/prometheus.yml
 sudo chown ubuntu:ubuntu /opt/prometheus.yml
+PRIVATE_IP=$(sudo -u ubuntu cat /opt/prometheus.yml)
+sudo -u ubuntu sed -i "s/REPLACE/$PRIVATE_IP/g" /opt/prometheus.yml
 docker run \
     -p 9090:9090 \
     -v /opt/prometheus.yml:/etc/prometheus/prometheus.yml \
