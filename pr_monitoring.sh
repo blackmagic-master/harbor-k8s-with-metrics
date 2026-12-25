@@ -25,7 +25,7 @@ if [ -z "$DOCKER_GID" ]; then
 fi
 
 cd /tmp
-git clone -b development \
+git clone -b master \
         https://github.com/blackmagic-master/harbor-k8s-with-metrics.git
 sudo cp /tmp/harbor-k8s-with-metrics/prometheus.yml /opt/prometheus.yml
 sudo chown ubuntu:ubuntu /opt/prometheus.yml

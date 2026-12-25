@@ -138,7 +138,7 @@ openssl req -x509 -nodes -newkey rsa:4096 -days 825 \
     -addext "subjectAltName=IP:$PUBLIC_IP"
 
 if [ ! -d harbor-k8s-with-metrics ]; then
-    git clone -b development \
+    git clone -b master \
         https://github.com/blackmagic-master/harbor-k8s-with-metrics.git
 fi
 
